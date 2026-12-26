@@ -23,7 +23,8 @@ Personal Linux HomeServer stack built on **Docker Compose** — self-hosted, mon
 | Service | Description | Status |
 |---|---|---|
 | **Caddy** | Reverse Proxy | ✅ Active |
-| **MariaDB** | Shared database engine | ✅ Active |
+| **MariaDB** | Shared MySql database engine | ✅ Active |
+| **PostgreSql** | Shared PostgreSql database engine | ✅ Active |
 | **Nextcloud** | Self-hosted cloud storage | ✅ Active |
 | **qBittorrent** | Torrent client | ✅ Active |
 | **AdGuard Home** | DNS + ad blocking | ✅ Active |

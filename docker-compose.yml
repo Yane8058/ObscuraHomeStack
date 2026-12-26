@@ -14,8 +14,26 @@ services:
         - ${BASE_PATH}/caddy/config:/config
       networks:
         - obscura_net
+        
+# ======= Database PostgreSql ======= #
+  postgres:
+    image: postgres:19-alpine
+    container_name: postgres
+    restart: unless-stopped
+    volumes:
+      - ${BASE_PATH}/postgres/db:/var/lib/postgresql
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD missing}
+      POSTGRES_DB: ${POSTGRES_DB}
+      TZ: Europe/Lisbon
+    ports:
+      - ${PORT_POSTGRES}:5432
+    networks:
+      - obscura_net
 
-# ======= Database for Nextcloud -- Maria DB ======= #
+
+# ======= Database MariaDB ======= #
   db:
     image: docker.io/mariadb:10.6
     container_name: mariadb
