@@ -80,7 +80,7 @@ docker inspect <container> --format '{{.State.OOMKilled}}'
 
 | Symptom | Check |
 |---|---|
-| No devices in NetAlertX | `docker exec netalertx arp-scan --interface=eno1 192.168.1.0/24`. If it works, check `SCAN_SUBNETS`. |
+| No devices in NetAlertX | `docker exec netalertx arp-scan --interface=<name> <lan ip range>`. If it works, check `SCAN_SUBNETS`. |
 | ARP scan never finishes | A large subnet (e.g. a Docker `/16`) is listed in `SCAN_SUBNETS`. Remove it. |
 | `Unauthorized access attempt` alerts | Hard refresh (`Ctrl+Shift+R`), use the reload button in the header, then save Settings. |
 | `Additional property resources is not allowed` | `resources` must be nested under `deploy`. |
